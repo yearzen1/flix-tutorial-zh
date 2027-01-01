@@ -1,0 +1,18 @@
+[book]
+title = "Flix 编程语言：从基础语法到函数式编程"
+language = "zh-CN"
+src = "src"
+description = "写给有编程经验、初学函数式编程的读者"
+
+[build]
+create-missing = false
+
+[output.html]
+additional-js = ["theme/flix.js"]
+smart-punctuation = false
+
+[output.html.search]
+enable = true
+
+[output.html.playground]
+copyable = true
