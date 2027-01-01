@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync, existsSync } = require('node:fs');
 const { JSDOM } = require('jsdom');
-const file = require('node:path').join(__dirname, '../flix-playground.user.js');
+const file = require('node:path').join(__dirname, '../tools/flix-playground.user.js');
 const source = existsSync(file) ? readFileSync(file, 'utf8') : '';
 
 test('异步加载、拖动、交换、刷新和边界', async t => {

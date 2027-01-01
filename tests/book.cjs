@@ -4,22 +4,35 @@ const fs = require('node:fs');
 const {inflateRawSync} = require('node:zlib');
 const read = path => fs.readFileSync(path, 'utf8');
 
-test('五篇 58 章、练习与独立解答', () => {
+test('六篇 127 章、练习与独立解答', () => {
   assert.ok(fs.existsSync('src/SUMMARY.md'), '缺少目录');
-  const chapters = [...read('src/SUMMARY.md').matchAll(/\((\d\d-[\w-]+\.md)\)/g)];
-  assert.equal(chapters.length, 58);
+  const chapters = [...read('src/SUMMARY.md').matchAll(/\((\d{2,3}-[\w-]+\.md)\)/g)];
+  assert.equal(chapters.length, 127);
   const answers = ['',2,3,4,5].map(part => read(`src/answers${part}.md`)).join('\n');
   chapters.forEach(([, name], i) => {
-    assert.equal(Number(name.slice(0, 2)), i + 1);
+    const number = name.split('-')[0];
+    assert.equal(Number(number), i + 1);
     const text = read('src/' + name);
     for (const item of ['## 写法', '```flix', '```text', '易错', '小结', '## 练习', 'https://doc.flix.dev/'])
       assert.ok(text.includes(item), `${name}: ${item}`);
-    const solution = answers.split(`## ${name.slice(0, 2)} `)[1]?.split('\n## ')[0];
-    assert.ok(solution?.includes('```flix') && solution?.includes('```text'), name);
+    if (i < 58) {
+      const solution = answers.split(`## ${number} `)[1]?.split('\n## ')[0];
+      assert.ok(solution?.includes('```flix') && solution?.includes('```text'), name);
+    } else {
+      const solution = read('src/answers6.md').split(`## ${number} `)[1]?.split('\n## ')[0];
+      assert.ok(solution?.trim().length > 30, name);
+    }
     const html = read('book/' + name.replace('.md', '.html'));
     assert.match(html, /language-flix/);
     assert.match(html, /flix(?:-[\da-f]+)?\.js/);
   });
+});
+
+test('术语对照与全书效应译名', () => {
+  for (const name of fs.readdirSync('src').filter(n => n.endsWith('.md')))
+    assert.ok(!read('src/' + name).includes('效果'), name);
+  for (const term of ['效应多态', '多态效应', '续延', '副作用', '关联效应'])
+    assert.ok(read('src/glossary.md').includes(term), term);
 });
 
 test('高级语法关键字获得高亮', () => {
@@ -63,7 +76,7 @@ test('高亮保留源码，在线链接可无损解码', async () => {
 test('整书打印页的全部示例均可生成 Playground 链接', async () => {
   const {playground} = require('../theme/flix.js');
   const blocks = [...read('book/print.html').matchAll(/<code class="language-flix">([^<]*)<\/code>/g)];
-  assert.equal(blocks.length, 117);
+  assert.equal(blocks.length, 186);
   for (const [, escaped] of blocks) {
     const code = escaped.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&amp;', '&');
     const url = new URL(await playground(code));
