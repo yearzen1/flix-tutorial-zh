@@ -28,6 +28,28 @@
     module.exports = {highlight, playground};
     return;
   }
+
+  // mdBook 的英文分词器会丢掉汉字和部分关键词。复用原索引中的正文与锚点。
+  const index = window.elasticlunr?.Index?.prototype;
+  if (index?.search) {
+    const search = index.search;
+    index.search = function (query, options) {
+      if (typeof query !== 'string') return search.call(this, query, options);
+      const term = query.trim().toLowerCase();
+      if (!term) return [];
+      if (!/\p{Script=Han}/u.test(term)) {
+        const results = search.call(this, query, options);
+        if (results.length) return results;
+      }
+      const matches = [];
+      for (const [ref, doc] of Object.entries(this.documentStore.docs)) {
+        const score = doc.title.toLowerCase().includes(term) ? 2 :
+          doc.body.toLowerCase().includes(term) ? 1 : 0;
+        if (score) matches.push({ref, doc, score});
+      }
+      return matches.sort((a, b) => b.score - a.score);
+    };
+  }
   for (const code of document.querySelectorAll('pre > code.language-flix')) {
     const source = code.textContent;
     code.innerHTML = highlight(source);
