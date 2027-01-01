@@ -2,10 +2,10 @@
 
 ## 写法
 
-`Result[成功类型, 错误类型]` 的两条路径分别用 `Ok(结果)` 和 `Err(原因)`。先写成功时要交出的类型，再决定调用者需要哪些失败信息。
+`Result[错误类型, 成功类型]` 的两条路径分别用 `Err(原因)` 和 `Ok(结果)`。按 Flix 0.82.4 的参数顺序，先写失败时携带的类型，再写成功时要交出的类型。
 
 ```flix
-def price(n: Int32): Result[Int32, String] =
+def price(n: Int32): Result[String, Int32] =
     if (n < 0) Err("金额不能为负") else Ok(n)
 
 def display(n: Int32): String = match price(n) {

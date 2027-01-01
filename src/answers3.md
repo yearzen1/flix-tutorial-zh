@@ -99,11 +99,11 @@ def main(): Unit \ IO = println(amount(Price.Discounted(50, 8)))
 ## 33 交换类型位置
 
 ```flix
-def swap(pair: (a, b)): (b, a) =
+def swapPair(pair: (a, b)): (b, a) =
     let (x, y) = pair;
     (y, x)
 def main(): Unit \ IO =
-    let result = swap(("C7", 12));
+    let result = swapPair(("C7", 12));
     println(fst(result));
     println(snd(result))
 ```
@@ -139,7 +139,7 @@ def main(): Unit \ IO =
 ## 35 检查两个边界
 
 ```flix
-def check(n: Int32): Result[Int32, String] =
+def check(n: Int32): Result[String, Int32] =
     if (n < 1) Err("至少一张")
     else if (n > 6) Err("最多六张")
     else Ok(n)

@@ -28,6 +28,6 @@ B2
 
 ## 练习
 
-写 `swap` 把 `(a, b)` 变成 `(b, a)`，交换 `("C7", 12)`，分别打印新元组的两项。
+写 `swapPair` 把 `(a, b)` 变成 `(b, a)`，交换 `("C7", 12)`，分别打印新元组的两项。标准库已经定义了 `swap`，练习时用另一个名字避免冲突。
 
 [官方：元组](https://doc.flix.dev/tuples.html) · [泛型枚举](https://doc.flix.dev/enums.html)
