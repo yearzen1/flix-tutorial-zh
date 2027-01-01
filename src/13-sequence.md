@@ -79,4 +79,4 @@ def main(): Unit \ IO =
 
 做完后回到第 1 章：这次 `main` 在屏幕上写了三行，返回值改变了吗？
 
-查阅：[无用表达式检查](https://doc.flix.dev/redundancy.html) · [入口与效果](https://doc.flix.dev/main.html)
+查阅：[无用表达式检查](https://doc.flix.dev/redundancy.html) · [入口与效应](https://doc.flix.dev/main.html)

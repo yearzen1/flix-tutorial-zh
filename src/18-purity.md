@@ -31,4 +31,4 @@ def main(): Unit \ IO =
 
 写 `loggedFee`：先打印张数，再返回服务费。让 `main` 打印这个返回值。两次输出谁先出现？
 
-[官方：效果系统](https://doc.flix.dev/effect-system.html)
+[官方：效应系统](https://doc.flix.dev/effect-system.html)
