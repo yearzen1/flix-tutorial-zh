@@ -1,9 +1,9 @@
 (() => {
   'use strict';
 
-  // 仅覆盖基础篇出现的词法。先识别字符串，避免把其中的 // 当成注释。
+  // 先识别字符串，避免把其中的 // 当成注释。
   function highlight(source) {
-    const tokens = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/[^\n]*|\/\*[\s\S]*?\*\/|\b(?:def|let|if|else|and|or|not)\b|\b(?:true|false)\b|\b[A-Z]\w*\b|\b\d+(?:\.\d+)?(?:[if]\d+)?\b|[<>&]/g;
+    const tokens = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/[^\n]*|\/\*[\s\S]*?\*\/|\b(?:def|let|if|else|and|or|not|enum|match|case|region|foreach|forM|yield|pub|mod|trait|instance|with|eff|run|handler|spawn|import|new|query|select|from|inject|into|use)\b|\b(?:true|false)\b|\b[A-Z]\w*\b|\b\d+(?:\.\d+)?(?:[if]\d+)?\b|[<>&]/g;
     const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
     return source.replace(tokens, word => {
       if (/^[<>&]$/.test(word)) return escape(word);
