@@ -3,7 +3,7 @@
 官网在窗口较窄时会改为上下排列。此脚本只在 https://play.flix.dev/ 下启用左右分栏，保留原有编辑、运行和主题功能。
 
 <!-- manual -->
-在 Tampermonkey 新建脚本，用 `flix-playground.user.js` 全文替换模板，保存并刷新官网。拖动中线或选中中线按左右方向键调宽；点击工具栏的“交换左右”移动编辑器。
+在 Tampermonkey 新建脚本，用 [tools/flix-playground.user.js](../../tools/flix-playground.user.js) 全文替换模板，保存并刷新官网。拖动中线或选中中线按左右方向键调宽；点击工具栏的“交换左右”移动编辑器。
 
 ### 同步字号
 
