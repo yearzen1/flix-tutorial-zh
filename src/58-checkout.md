@@ -61,4 +61,4 @@ def main(): Unit \ IO =
 
 保留计价规则，将账本换成记录，增加成功笔数 `accepted`。用 `1、2、6、7、0` 验证，并加一组空列表。要求成功数与拒单数之和等于输入长度，空表各项均为零。先只改累计函数，再改报表。
 
-[官方：列表操作](https://doc.flix.dev/lists.html) · [记录](https://doc.flix.dev/records.html)
+[核对最终账本](answers5.md#58-一份可核对的账本) · [官方：列表操作](https://doc.flix.dev/lists.html) · [记录](https://doc.flix.dev/records.html)
