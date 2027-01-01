@@ -1,6 +1,14 @@
 # Flix 编程语言：从基础语法到函数式编程
 
-第一部分「基础语法」为已有编程经验、初学函数式编程的读者编写。以 [Programming Flix](https://doc.flix.dev/) 为参考，重新安排讲解顺序，示例和练习独立编写。直接读 [导读](src/intro.md) 或 [目录](src/SUMMARY.md)。
+为已有编程经验、初学函数式编程的读者编写。以 [Programming Flix](https://doc.flix.dev/) 为参考，重新安排讲解顺序，示例和练习独立编写。直接读 [导读](src/intro.md) 或 [目录](src/SUMMARY.md)。
+
+| 篇 | 范围 | 练习答案 |
+|---|---|---|
+| [基础语法](src/01-entry.md) | 01～13 | [第一篇](src/answers.md) |
+| [函数式编程](src/14-why.md) | 14～26 | [第二篇](src/answers2.md) |
+| [类型建模](src/27-tuples.md) | 27～36 | [第三篇](src/answers3.md) |
+| [集合与数据处理](src/37-list.md) | 37～46 | [第四篇](src/answers4.md) |
+| [高级特性](src/47-modules.md) | 47～58 | [第五篇](src/answers5.md) |
 
 ## 阅读
 
@@ -23,6 +31,6 @@ node --test tests/book.cjs
 node tests/examples.cjs /path/to/flix.jar
 ```
 
-可用环境变量 `FLIX_JAVA` 指定 Java 可执行文件。示例测试从正文与答案提取完整程序，按紧随其后的 `text` 块核对标准输出。仅说明语法或展示错误的片段用行内代码，避免被当成完整程序。
+可用环境变量 `FLIX_JAVA` 指定 Java 可执行文件。示例测试从正文与答案提取完整程序，按紧随其后的 `text` 块核对标准输出。可在 jar 路径后追加篇号（1～5）只检查一篇。每段都要独立启动编译器，全量验证需要几分钟。仅说明语法或展示错误的片段用行内代码，避免被当成完整程序。
 
 仓库内的 [Playground 油猴脚本](docs/specs/flix-playground.md) 可选，阅读本书无需安装。其独立测试需要 jsdom 26。
