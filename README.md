@@ -12,7 +12,7 @@ mdbook build
 
 双击 `book/index.html` 可离线阅读。开发时运行 `mdbook serve --open`，默认地址为 http://localhost:3000/ 。发布静态网站时使用整个 `book/` 目录。Git 只管理源码。
 
-代码框右上角可复制。点击「在 Playground 打开」会把示例放进网址，需联网，打开后点击 Run。若浏览器不支持压缩链接，请复制示例到 [Playground](https://play.flix.dev/)。网站编译器可能随时升级。
+搜索框支持中文连续词组（如「变量遮蔽」）；英文分词无结果时也会按原文查找。代码框右上角可复制。点击「在 Playground 打开」会把示例放进网址，需联网，打开后点击 Run。若浏览器不支持压缩链接，请复制示例到 [Playground](https://play.flix.dev/)。网站编译器可能随时升级。
 
 ## 校验
 

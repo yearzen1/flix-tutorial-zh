@@ -27,6 +27,19 @@ test('静态站点含搜索和复制资源', () => {
     assert.ok(fs.readdirSync('book').some(name => name.startsWith(prefix)), prefix);
 });
 
+test('生成的搜索索引支持中文和 let，保留普通英文查询', () => {
+  const vm = require('node:vm');
+  const asset = (prefix, dir = 'book') => `${dir}/${fs.readdirSync(dir).find(n => n.startsWith(prefix))}`;
+  const window = {search:{}, elasticlunr:require('../' + asset('elasticlunr'))};
+  vm.runInNewContext(read(asset('searchindex')), {window});
+  vm.runInNewContext(read(asset('flix', 'book/theme')), {window, document:{querySelectorAll:()=>[]}});
+  const index = window.elasticlunr.Index.load(window.search.index);
+  for (const term of ['变量遮蔽', '优惠', 'let', 'println']) {
+    const results = index.search(term, window.search.search_options);
+    assert.ok(results.some(r => window.search.doc_urls[r.ref] && r.doc.body !== undefined), term);
+  }
+});
+
 test('高亮保留源码，在线链接可无损解码', async () => {
   assert.ok(fs.existsSync('theme/flix.js'));
   const {highlight, playground} = require('../theme/flix.js');
