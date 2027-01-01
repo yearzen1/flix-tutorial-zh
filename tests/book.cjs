@@ -59,3 +59,26 @@ test('高亮保留源码，在线链接可无损解码', async () => {
   assert.equal(url.origin, 'https://play.flix.dev');
   assert.equal(inflateRawSync(Buffer.from(url.searchParams.get('q'), 'base64url')).toString(), source);
 });
+
+test('整书打印页的全部示例均可生成 Playground 链接', async () => {
+  const {playground} = require('../theme/flix.js');
+  const blocks = [...read('book/print.html').matchAll(/<code class="language-flix">([^<]*)<\/code>/g)];
+  assert.equal(blocks.length, 117);
+  for (const [, escaped] of blocks) {
+    const code = escaped.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&amp;', '&');
+    const url = new URL(await playground(code));
+    assert.equal(inflateRawSync(Buffer.from(url.searchParams.get('q'), 'base64url')).toString(), code);
+  }
+});
+
+test('检查离线页面、资源与章节锚点', () => {
+  const pages = new Map(fs.readdirSync('book').filter(f => f.endsWith('.html')).map(f => [f, read('book/' + f)]));
+  for (const [file, html] of pages) {
+    for (const [, link] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      if (/^(?:[a-z]+:|\/)/i.test(link)) continue;
+      const [path, anchor] = decodeURIComponent(link).split('#');
+      assert.ok(fs.existsSync('book/' + (path || file)), `${file}: ${link}`);
+      if (anchor) assert.ok(pages.get(path || file)?.includes(`id="${anchor}"`), `${file}: ${link}`);
+    }
+  }
+});
