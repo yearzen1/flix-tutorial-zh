@@ -4,21 +4,28 @@ const fs = require('node:fs');
 const {inflateRawSync} = require('node:zlib');
 const read = path => fs.readFileSync(path, 'utf8');
 
-test('13 章、练习与独立解答', () => {
+test('五篇 58 章、练习与独立解答', () => {
   assert.ok(fs.existsSync('src/SUMMARY.md'), '缺少目录');
   const chapters = [...read('src/SUMMARY.md').matchAll(/\((\d\d-[\w-]+\.md)\)/g)];
-  assert.equal(chapters.length, 13);
-  const answers = read('src/answers.md');
+  assert.equal(chapters.length, 58);
+  const answers = ['',2,3,4,5].map(part => read(`src/answers${part}.md`)).join('\n');
   chapters.forEach(([, name], i) => {
     assert.equal(Number(name.slice(0, 2)), i + 1);
     const text = read('src/' + name);
     for (const item of ['## 写法', '```flix', '```text', '易错', '小结', '## 练习', 'https://doc.flix.dev/'])
       assert.ok(text.includes(item), `${name}: ${item}`);
-    assert.ok(answers.includes(`## ${name.slice(0, 2)} `));
+    const solution = answers.split(`## ${name.slice(0, 2)} `)[1]?.split('\n## ')[0];
+    assert.ok(solution?.includes('```flix') && solution?.includes('```text'), name);
     const html = read('book/' + name.replace('.md', '.html'));
     assert.match(html, /language-flix/);
     assert.match(html, /flix(?:-[\da-f]+)?\.js/);
   });
+});
+
+test('高级语法关键字获得高亮', () => {
+  const {highlight} = require('../theme/flix.js');
+  for (const word of 'enum match case region foreach forM yield pub mod trait instance with eff run handler spawn import new query select from'.split(' '))
+    assert.match(highlight(word), /hljs-keyword/, word);
 });
 
 test('静态站点含搜索和复制资源', () => {
