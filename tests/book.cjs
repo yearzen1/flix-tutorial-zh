@@ -1,0 +1,41 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const {inflateRawSync} = require('node:zlib');
+const read = path => fs.readFileSync(path, 'utf8');
+
+test('13 章、练习与独立解答', () => {
+  assert.ok(fs.existsSync('src/SUMMARY.md'), '缺少目录');
+  const chapters = [...read('src/SUMMARY.md').matchAll(/\((\d\d-[\w-]+\.md)\)/g)];
+  assert.equal(chapters.length, 13);
+  const answers = read('src/answers.md');
+  chapters.forEach(([, name], i) => {
+    assert.equal(Number(name.slice(0, 2)), i + 1);
+    const text = read('src/' + name);
+    for (const item of ['## 写法', '```flix', '```text', '易错', '小结', '## 练习', 'https://doc.flix.dev/'])
+      assert.ok(text.includes(item), `${name}: ${item}`);
+    assert.ok(answers.includes(`## ${name.slice(0, 2)} `));
+    const html = read('book/' + name.replace('.md', '.html'));
+    assert.match(html, /language-flix/);
+    assert.match(html, /flix(?:-[\da-f]+)?\.js/);
+  });
+});
+
+test('静态站点含搜索和复制资源', () => {
+  assert.ok(fs.existsSync('book/index.html'));
+  for (const prefix of ['searchindex', 'clipboard'])
+    assert.ok(fs.readdirSync('book').some(name => name.startsWith(prefix)), prefix);
+});
+
+test('高亮保留源码，在线链接可无损解码', async () => {
+  assert.ok(fs.existsSync('theme/flix.js'));
+  const {highlight, playground} = require('../theme/flix.js');
+  const source = 'def main(): Unit \\ IO =\n    println("中文 < & >") // 练习\n';
+  const html = highlight(source);
+  assert.match(html, /hljs-keyword/);
+  assert.ok(html.includes('&lt;'));
+  assert.equal(html.replace(/<[^>]*>/g, '').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&'), source);
+  const url = new URL(await playground(source));
+  assert.equal(url.origin, 'https://play.flix.dev');
+  assert.equal(inflateRawSync(Buffer.from(url.searchParams.get('q'), 'base64url')).toString(), source);
+});
